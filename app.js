@@ -112,3 +112,28 @@ document.addEventListener('pointermove',e=>{
  card.style.transform='perspective(850px) rotateX('+(0.5-(e.clientY-r.top)/r.height)*8+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*9+'deg)';
  card.onpointerleave=()=>card.style.transform='';
 });
+
+// Mirror the configured availability below the hero actions in either language.
+const availability = $('#status');
+const badge = document.createElement('a');
+badge.className = 'availability';
+badge.href = '#contact';
+$('.hero-copy').append(badge);
+function updateBadge() {
+  badge.textContent = availability.textContent;
+  for (const el of [badge, availability]) {
+    el.dataset.state = config.commissions === true ? 'open' : config.commissions === false ? 'closed' : 'ask';
+  }
+}
+new MutationObserver(updateBadge).observe(availability, {childList:true});
+updateBadge();
+
+// Decorative layers use CSS transforms only. No per-frame JS.
+const sky = $('.night');
+for (let i=0; i<46; i++) {
+  const spark = document.createElement('i');
+  spark.className = i<6 ? 'meteor' : i%5===0 ? 'glint' : 'dust';
+  spark.style.cssText = '--x:'+((i*37+8)%99)+'%;--y:'+((i*61+3)%98)+'%;--delay:-'+(i*2.37%14)+'s;--speed:'+(8+i%9)+'s';
+  sky.append(spark);
+}
+document.addEventListener('visibilitychange',()=>sky.classList.toggle('rest',document.hidden));

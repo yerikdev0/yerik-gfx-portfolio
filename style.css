@@ -39,3 +39,31 @@ dialog img,#preview-caption{grid-column:1/-1;justify-self:center;width:100%;max-
 @media(max-width:900px){header{flex-wrap:wrap}.menu{display:block;order:3;background:transparent;border:1px solid #3755a1;color:white;border-radius:9px;font-size:22px}.tools{margin-left:auto}nav{order:4;display:none;width:100%;text-align:center}nav.open{display:flex;flex-direction:column}.gallery{grid-template-columns:1fr 1fr}.about{row-gap:32px}}
 @media(max-width:720px){#featured:not([hidden]){grid-template-columns:1fr;gap:18px}.gallery{grid-template-columns:1fr}.hero h1{font-size:min(10vw,62px)}.hero{min-height:0}.hero-copy{min-width:0}#quick:not([hidden]){width:44px;height:44px;right:10px;bottom:12px}h2{font-size:clamp(24px,7vw,38px)}.portrait{margin:auto;width:96%}.stars i:first-child{left:90%}.section-top p{margin-bottom:10px}.tools button{min-width:36px}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* Midnight sky */
+body{isolation:isolate}
+.night{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#080f21}
+.night:before,.night:after{content:"";position:absolute;width:76vmax;height:76vmax;border-radius:50%;background:radial-gradient(closest-side,#1245ff47,transparent);left:-42vmax;top:-24vmax;animation:aurora 15s ease-in-out infinite alternate}
+.night:after{left:auto;right:-36vmax;top:28vh;animation-delay:-12s}
+@keyframes aurora{to{transform:translate3d(13vw,16vh,0) scale(1.12)}}
+.night i{position:absolute;top:var(--y);left:var(--x);color:#88baff;animation:drift var(--speed) ease-in-out var(--delay) infinite alternate}
+.night i:nth-child(3n){color:#ffd500}
+.night i:nth-child(4n){color:#fff}
+.dust{width:3px;height:3px;background:currentColor;box-shadow:0 0 7px currentColor;border-radius:50%}
+.glint{width:15px;height:15px;background:currentColor;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}
+@keyframes drift{0%{opacity:.22;transform:translate3d(0,4vh,0) scale(.55)}50%{opacity:.95}100%{opacity:.45;transform:translate3d(4vw,-12vh,0) scale(1.12)}}
+.night .meteor{width:clamp(85px,14vw,230px);height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,currentColor);animation-name:shoot;animation-timing-function:linear;animation-direction:normal}
+.meteor:after{content:"";position:absolute;right:0;top:-1px;background:white;width:4px;height:4px;border-radius:50%;box-shadow:0 0 9px 2px currentColor}
+@keyframes shoot{0%,28%,100%{opacity:0}0%{transform:translate3d(-32vw,20vw,0) rotate(-32deg)}5%,17%{opacity:.8}28%,100%{transform:translate3d(32vw,-20vw,0) rotate(-32deg)}}
+.night.rest *,.night.rest:before,.night.rest:after{animation-play-state:paused}
+.hero{background:radial-gradient(ellipse at 70% 80%,#0c205577,transparent 62%)}
+.panel{background:linear-gradient(120deg,#0b1224f7,#080f21de)}
+.availability,#status{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#e6f0ff}
+.availability{width:fit-content;margin:20px 0 0 4px}
+.availability:before,#status:before{content:"";height:9px;width:9px;border-radius:50%;background:var(--lamp,#ffd500);box-shadow:0 0 0 4px var(--ring,#ffd50022)}
+[data-state=open]{--lamp:#53efaa;--ring:#53efaa26}
+[data-state=closed]{--lamp:#ff8585;--ring:#ff858522}
+[data-state=open]:before{animation:signal 2.4s ease-in-out infinite alternate}
+@keyframes signal{to{box-shadow:0 0 0 4px #53efaa16,0 0 14px #53efaa99}}
+@media(max-width:720px){.availability{margin:17px auto 0}.night i:nth-child(n+27){display:none}.night:before,.night:after{width:100vw;height:100vw;left:-35vw;top:0}.night:after{left:45vw;top:55vh}}
+@media(prefers-reduced-motion:reduce){.night .meteor{display:none}.night i{opacity:.55}}

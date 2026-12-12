@@ -2,7 +2,7 @@
 window.PORTFOLIO = {
   discordUrl: "https://discord.com/users/1311477500655829062",
   socialLinks: { roblox: "https://www.roblox.com/pt/users/2762674184/profile", discord: "https://discord.com/users/1311477500655829062" },
-  commissions: null, // true = open, false = closed
+  commissions: true, // true = open, false = closed
   works: [
     { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "punch.webp", title: "Punching Simulator", featured:true, description:"A punch, a burst of orange and a +99M reward. The diagonal composition draws the eye from the player to the training bag.", pt:"Um soco, uma explosão laranja e uma recompensa de +99M. A composição diagonal leva o olhar do jogador até o saco de treino." },
     { category: "Game Icons", label: "Game Icon", ratio: "1/1", image: "", title: "Game Icon" },
