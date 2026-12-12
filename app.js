@@ -68,13 +68,12 @@ function feature(){
   const w=config.works.find(w=>w.featured&&w.image);
   featured.hidden=!w||current!=='All';
   if(featured.hidden)return;
-  featured.innerHTML='<button class="cover"><img loading="lazy" width="1280" height="720"></button><div><strong class="kicker"></strong><h3></h3><p></p><button class="btn primary"></button></div>';
+  featured.innerHTML='<button class="cover"><img loading="lazy" width="1280" height="720"></button><div><strong class="kicker"></strong><h3></h3><button class="btn primary"></button></div>';
   const img=featured.querySelector('img');
   img.src=w.image;img.alt=w.title;
   resolution(img,img.parentElement);
   featured.querySelector('strong').textContent=pt?'EM DESTAQUE':'FEATURED WORK';
   featured.querySelector('h3').textContent=w.title;
-  featured.querySelector('p').textContent=(pt?w.pt:w.description)||w.label;
   featured.querySelector('.btn').textContent=pt?'Ampliar arte':'View artwork';
   featured.querySelectorAll('button').forEach(b=>b.onclick=()=>showWork(w));
 }
@@ -203,4 +202,5 @@ for(let i=0;i<5;i++){
   star.innerHTML='<div>'+Array.from({length:7},(_,j)=>'<b style="transform:translateZ('+j+'px)"></b>').join('')+'</div>';
   sky.append(star);
 }
+
 
