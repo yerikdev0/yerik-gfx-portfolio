@@ -1,7 +1,7 @@
 let pt=false; const config=window.PORTFOLIO;
 const icons={image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15" cy="9" r="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',square:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m12 6 2 4 5 .6-3.5 3.5.8 5-4.3-2.4-4.3 2.4.8-5L5 10.6l5-.6z"/>',banner:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h8M6 14h12"/>',person:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',play:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',roblox:'<path d="m5 2 17 5-5 15L2 17z" fill="currentColor" stroke="none"/><path d="m10 9 5 1-1 5-5-1z" fill="#080f21" stroke="none"/>',discord:'<path d="M7 6 4 7C2 10 2 14 3 17l5 2 1-2m8-11 3 1c2 3 2 7 1 10l-5 2-1-2M7 7c3-1 7-1 10 0M7 16c3 1 7 1 10 0"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
-const categories=['All','Thumbnails','Game Icons','Banners','GFX'];let current='All';
+const categories=['All','Thumbnails','Game Icons','Banners','GFX','Logos'];let current='All';
 const gallery=document.querySelector('#gallery'),filters=document.querySelector('.filters'),dialog=document.querySelector('#lightbox');
 function resolution(img,parent){
   const label=document.createElement('span');
@@ -84,7 +84,7 @@ const translations=[
  ['.lead',['Crio artes de impacto para experiências no Roblox.']],
  ['.buttons a',['Ver trabalhos','Contato']],
  ['.section-top h2',['MEUS <span>TRABALHOS</span> /']],['.section-top p',['Seleção de artes · Portfólio em construção']],
- ['.filters button',['Tudo','Thumbnails','Ícones de jogo','Banners','GFX']],
+ ['.filters button',['Tudo','Thumbnails','Ícones de jogo','Banners','GFX','Logos']],
  ['#about .kicker',['QUEM CRIA AS ARTES','FERRAMENTA']],['#about h2',['SOBRE <span>MIM</span> /']],
  ['.body-copy',['Oi! Sou yErik, designer gráfico e artista GFX. Crio artes para experiências no Roblox e estou sempre aprendendo novas técnicas e explorando outros estilos.']],
  ['#services .kicker',['O QUE EU FAÇO']],['#services h2',['MEUS <span>SERVIÇOS</span> /']],
@@ -203,3 +203,4 @@ for(let i=0;i<5;i++){
   star.innerHTML='<div>'+Array.from({length:7},(_,j)=>'<b style="transform:translateZ('+j+'px)"></b>').join('')+'</div>';
   sky.append(star);
 }
+
