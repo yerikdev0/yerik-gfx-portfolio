@@ -105,3 +105,16 @@ html{scrollbar-color:#3866ff #080f21;scrollbar-width:thin}
 @keyframes spinStar{from{transform:rotateX(18deg) rotateY(0) rotateZ(-15deg)}to{transform:rotateX(18deg) rotateY(360deg) rotateZ(57deg)}}
 @media(max-width:720px){.orbit-star{width:18px;height:18px;opacity:.55}.orbit-star:nth-last-child(-n+2){display:none}}
 @media(prefers-reduced-motion:reduce){.orbit-star>div{transform:rotateY(30deg)}}
+
+/* Lightweight motion and equal gallery cards */
+.night:before,.night:after,.avatar,.availability:before,#status:before{animation:none}
+.night .dust,.meteor:after{box-shadow:none}
+.night i{animation-duration:16s}
+:is(.work,.cover,.service)::before{content:none;animation:none}
+.work::after{content:none}
+.avatar{filter:drop-shadow(-3px 0 1px #1245ff) drop-shadow(2px 0 1px #ffd500)}
+.work img{object-fit:contain}
+.gallery .work:only-child{grid-column:auto;width:100%}
+@media(max-width:720px){.stars i,.hero-crown{animation:none}.night .meteor{display:none}.avatar,.sitting-avatar{filter:none}}
+@media(prefers-reduced-motion:reduce){.night i{animation:none}}
+

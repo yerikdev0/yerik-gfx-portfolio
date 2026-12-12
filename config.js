@@ -4,7 +4,7 @@ window.PORTFOLIO = {
   socialLinks: { roblox: "https://www.roblox.com/pt/users/2762674184/profile", discord: "https://discord.com/users/1311477500655829062" },
   commissions: true, // true = open, false = closed
   works: [
-    { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "punch.webp", title: "Punching Simulator", featured:true },
+    { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "punch.webp", title: "Punching Simulator" },
     { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "naruto-thumbnail.webp", title: "Naruto Thumbnail" },
     { category: "Logos", label: "Logo", ratio: "1/1", image: "roblox-studio-logo.webp", title: "Roblox Studio" },
     { category: "Game Icons", label: "Game Icon", ratio: "1/1", image: "", title: "Game Icon" },
@@ -12,6 +12,7 @@ window.PORTFOLIO = {
     { category: "GFX", label: "GFX", ratio: "4/3", image: "", title: "Character GFX" }
   ]
 };
+
 
 
 

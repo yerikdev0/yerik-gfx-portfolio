@@ -17,17 +17,18 @@ function resolution(img,parent){
 }
 function render(){
   gallery.replaceChildren();
-  const selected=config.works.find(w=>w.featured&&w.image);
   for(const work of config.works){
-    if(!work.image || (current==='All'?work===selected:work.category!==current))continue;
+    if(!work.image || (current!=='All'&&work.category!==current))continue;
     const item=document.createElement('article');
-    item.className='work reveal';
+    item.className='work';
     const tag=document.createElement('span');
     tag.className='tag';
     tag.textContent=pt&&work.label==='Game Icon'?'Ícone de jogo':work.label;
     const img=new Image();
     img.alt=work.title;
     img.loading='lazy';
+    img.decoding='async';
+    img.style.aspectRatio=work.ratio;
     img.src=work.image;
     const button=document.createElement('button');
     button.append(img);
@@ -39,7 +40,7 @@ function render(){
 }
 for(const category of categories){const b=document.createElement('button');b.textContent=category;
 b.hidden=category!=='All'&&!config.works.some(w=>w.category===category&&w.image);
-b.classList.toggle('active',category===current);b.setAttribute('aria-pressed',category===current);b.onclick=()=>{current=category;for(const sibling of filters.children){const selected=sibling===b;sibling.classList.toggle('active',selected);sibling.setAttribute('aria-pressed',selected)}render();feature()};filters.append(b)}render();
+b.classList.toggle('active',category===current);b.setAttribute('aria-pressed',category===current);b.onclick=()=>{current=category;for(const sibling of filters.children){const selected=sibling===b;sibling.classList.toggle('active',selected);sibling.setAttribute('aria-pressed',selected)}render()};filters.append(b)}render();
 document.querySelector('#close-preview').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const services=[['image','Roblox Thumbnails','Eye-catching compositions designed for Roblox experiences.'],['square','Game Icons','Bold, readable icons that stand out at small sizes.'],['banner','Discord Banners','Custom visual identities for communities and servers.'],['person','Character GFX','Stylized Roblox character renders and compositions.'],['play','YouTube Thumbnails','Clear, expressive visuals designed for video content.']];
 document.querySelector('#service-list').innerHTML=services.map(([icon,title,desc])=>'<article class="service">'+svg(icon)+'<h3>'+title+'</h3><p>'+desc+'</p></article>').join('');
@@ -50,7 +51,7 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(
 
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const featured=$('#featured'),sound=$('#sound'),lang=$('#lang'),quick=$('#quick');
+const sound=$('#sound'),lang=$('#lang'),quick=$('#quick');
 quick.href=config.discordUrl;
 quick.innerHTML=svg('discord');
 function showWork(w){
@@ -63,20 +64,6 @@ $('#full').onclick=async()=>{
   const img=$('#preview-image');
   try{await img.requestFullscreen()}catch{window.open(img.src,'_blank','noopener')}
 };
-function feature(){
-  featured.replaceChildren();
-  const w=config.works.find(w=>w.featured&&w.image);
-  featured.hidden=!w||current!=='All';
-  if(featured.hidden)return;
-  featured.innerHTML='<button class="cover"><img loading="lazy" width="1280" height="720"></button><div><strong class="kicker"></strong><h3></h3><button class="btn primary"></button></div>';
-  const img=featured.querySelector('img');
-  img.src=w.image;img.alt=w.title;
-  resolution(img,img.parentElement);
-  featured.querySelector('strong').textContent=pt?'EM DESTAQUE':'FEATURED WORK';
-  featured.querySelector('h3').textContent=w.title;
-  featured.querySelector('.btn').textContent=pt?'Ampliar arte':'View artwork';
-  featured.querySelectorAll('button').forEach(b=>b.onclick=()=>showWork(w));
-}
 const translations=[
  ['nav a',['Início','Trabalhos','Sobre','Serviços','Contato']],
  ['.eyebrow',["EI, SOU O YERIK"]],['h1',['DESIGNER<br>GRÁFICO E<br><span>ARTISTA GFX.</span>']],
@@ -100,7 +87,7 @@ function localize(){
   menu.setAttribute('aria-label',pt?'Menu':'Toggle menu');
   $('#close-preview').setAttribute('aria-label',pt?'Fechar':'Close preview');
   $('#status').textContent=config.commissions===true?(pt?'Encomendas abertas':'Open for commissions'):config.commissions===false?(pt?'Encomendas fechadas':'Commissions closed'):(pt?'Consulte a disponibilidade pelo Discord.':'Ask about availability on Discord.');
-  render();feature();audioLabel();
+  render();audioLabel();
 }
 let ctx,enabled=false;
 function audioLabel(){
@@ -120,7 +107,7 @@ document.addEventListener('click',e=>{
  const cues=[
   ['#sound',390,780,.14],['.logo',520,1040,.18],['.filters',730,510,.075],
   ['#close-preview',420,210,.12],['#full',480,920,.15],
-  ['.cover,.work,#featured',320,640,.14],['.menu',520,350,.08],
+  ['.work',320,640,.14],['.menu',520,350,.08],
   ['#lang',620,830,.1],['nav',440,550,.075],['a',390,530,.1]
  ];
  const [,start,end,duration]=cues.find(([selector])=>e.target.closest(selector))||['',480,320,.08];
@@ -144,18 +131,11 @@ let frame;
 function scrollEffects(){
  frame=0;
  $('#progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
- $('.grid-bg').style.translate=reduced.matches?'none':'0 '+Math.min(scrollY*.12,70)+'px';
  quick.hidden=$('#contact').getBoundingClientRect().top<innerHeight*.83;
 }
 addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(scrollEffects)},{passive:true});
 scrollEffects();
-document.addEventListener('pointermove',e=>{
- const card=e.target.closest('.cover,.work:has(img)');
- if(!card||e.pointerType!=='mouse'||reduced.matches)return;
- const r=card.getBoundingClientRect();
- card.style.transform='perspective(850px) rotateX('+(0.5-(e.clientY-r.top)/r.height)*8+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*9+'deg)';
- card.onpointerleave=()=>card.style.transform='';
-});
+
 
 // Mirror the configured availability below the hero actions in either language.
 const availability = $('#status');
@@ -174,9 +154,9 @@ updateBadge();
 
 // Decorative layers use CSS transforms only. No per-frame JS.
 const sky = $('.night');
-for (let i=0; i<46; i++) {
+for (let i=0; i<(reduced.matches?0:matchMedia('(max-width:720px)').matches?6:10); i++) {
   const spark = document.createElement('i');
-  spark.className = i<6 ? 'meteor' : i%5===0 ? 'glint' : 'dust';
+  spark.className = i<1 ? 'meteor' : i%5===0 ? 'glint' : 'dust';
   spark.style.cssText = '--x:'+((i*37+8)%99)+'%;--y:'+((i*61+3)%98)+'%;--delay:-'+(i*2.37%14)+'s;--speed:'+(8+i%9)+'s';
   sky.append(spark);
 }
@@ -195,12 +175,4 @@ for(const id of ['about','services','contact']){
   split.setAttribute('aria-hidden','true');
   document.getElementById(id).before(split);
 }
-for(let i=0;i<5;i++){
-  const star=document.createElement('div');
-  star.className='orbit-star';
-  star.style.cssText='left:'+ [5,89,12,94,55][i]+'%;top:'+ [24,11,74,64,87][i]+'%;animation-delay:-'+i*3.7+'s';
-  star.innerHTML='<div>'+Array.from({length:7},(_,j)=>'<b style="transform:translateZ('+j+'px)"></b>').join('')+'</div>';
-  sky.append(star);
-}
-
 
