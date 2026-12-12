@@ -3,8 +3,43 @@ const icons={image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx=
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
 const categories=['All','Thumbnails','Game Icons','Banners','GFX'];let current='All';
 const gallery=document.querySelector('#gallery'),filters=document.querySelector('.filters'),dialog=document.querySelector('#lightbox');
-function render(){gallery.replaceChildren();for(const work of config.works.filter(w=>current==='All'||w.category===current)){const item=document.createElement('article');item.className='work reveal';const tag=document.createElement('span');tag.className='tag';tag.textContent=pt?({"Game Icon":"Ícone de jogo"}[work.label]||work.label):work.label; if(work.image){const img=new Image();img.src=work.image;img.alt=work.title;img.loading='lazy';const button=document.createElement('button');button.style='display:block;width:100%;padding:0;border:0;background:none';button.append(img);button.addEventListener('click',()=>{document.querySelector('#preview-image').src=work.image;document.querySelector('#preview-image').alt=work.title;document.querySelector('#preview-caption').textContent=work.title;showWork(work)});item.append(button)}else{const placeholder=document.createElement('div');placeholder.className='placeholder';placeholder.style.setProperty('--ratio',work.ratio);placeholder.innerHTML=svg('image')+'<small>Artwork coming soon</small>';if(pt)placeholder.querySelector("small").textContent="Arte em breve";item.append(placeholder)}item.append(tag);gallery.append(item)}}
-for(const category of categories){const b=document.createElement('button');b.textContent=category;b.classList.toggle('active',category===current);b.setAttribute('aria-pressed',category===current);b.onclick=()=>{current=category;for(const sibling of filters.children){const selected=sibling===b;sibling.classList.toggle('active',selected);sibling.setAttribute('aria-pressed',selected)}render();feature()};filters.append(b)}render();
+function resolution(img,parent){
+  const label=document.createElement('span');
+  label.className='pixels';
+  const measure=()=>{
+    if(img.naturalWidth){
+      label.textContent=img.naturalWidth+' × '+img.naturalHeight+' px';
+      parent.append(label);
+    }
+  };
+  img.addEventListener('load',measure,{once:true});
+  if(img.complete)measure();
+}
+function render(){
+  gallery.replaceChildren();
+  const selected=config.works.find(w=>w.featured&&w.image);
+  for(const work of config.works){
+    if(!work.image || (current==='All'?work===selected:work.category!==current))continue;
+    const item=document.createElement('article');
+    item.className='work reveal';
+    const tag=document.createElement('span');
+    tag.className='tag';
+    tag.textContent=pt&&work.label==='Game Icon'?'Ícone de jogo':work.label;
+    const img=new Image();
+    img.alt=work.title;
+    img.loading='lazy';
+    img.src=work.image;
+    const button=document.createElement('button');
+    button.append(img);
+    button.onclick=()=>showWork(work);
+    item.append(button,tag);
+    resolution(img,item);
+    gallery.append(item);
+  }
+}
+for(const category of categories){const b=document.createElement('button');b.textContent=category;
+b.hidden=category!=='All'&&!config.works.some(w=>w.category===category&&w.image);
+b.classList.toggle('active',category===current);b.setAttribute('aria-pressed',category===current);b.onclick=()=>{current=category;for(const sibling of filters.children){const selected=sibling===b;sibling.classList.toggle('active',selected);sibling.setAttribute('aria-pressed',selected)}render();feature()};filters.append(b)}render();
 document.querySelector('#close-preview').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const services=[['image','Roblox Thumbnails','Eye-catching compositions designed for Roblox experiences.'],['square','Game Icons','Bold, readable icons that stand out at small sizes.'],['banner','Discord Banners','Custom visual identities for communities and servers.'],['person','Character GFX','Stylized Roblox character renders and compositions.'],['play','YouTube Thumbnails','Clear, expressive visuals designed for video content.']];
 document.querySelector('#service-list').innerHTML=services.map(([icon,title,desc])=>'<article class="service">'+svg(icon)+'<h3>'+title+'</h3><p>'+desc+'</p></article>').join('');
@@ -36,6 +71,7 @@ function feature(){
   featured.innerHTML='<button class="cover"><img loading="lazy" width="1280" height="720"></button><div><strong class="kicker"></strong><h3></h3><p></p><button class="btn primary"></button></div>';
   const img=featured.querySelector('img');
   img.src=w.image;img.alt=w.title;
+  resolution(img,img.parentElement);
   featured.querySelector('strong').textContent=pt?'EM DESTAQUE':'FEATURED WORK';
   featured.querySelector('h3').textContent=w.title;
   featured.querySelector('p').textContent=(pt?w.pt:w.description)||w.label;
@@ -82,10 +118,19 @@ sound.onclick=()=>{
 document.addEventListener('click',e=>{
  if(!enabled||!e.target.closest('button,a'))return;
  const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
- osc.frequency.setValueAtTime(e.target.closest('.filters')?670:500,now);
- osc.frequency.exponentialRampToValueAtTime(310,now+.08);
- gain.gain.setValueAtTime(.035,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.09);
- osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(now+.1);
+ const cues=[
+  ['#sound',390,780,.14],['.logo',520,1040,.18],['.filters',730,510,.075],
+  ['#close-preview',420,210,.12],['#full',480,920,.15],
+  ['.cover,.work,#featured',320,640,.14],['.menu',520,350,.08],
+  ['#lang',620,830,.1],['nav',440,550,.075],['a',390,530,.1]
+ ];
+ const [,start,end,duration]=cues.find(([selector])=>e.target.closest(selector))||['',480,320,.08];
+ osc.frequency.setValueAtTime(start,now);
+ osc.frequency.exponentialRampToValueAtTime(end,now+duration);
+ gain.gain.setValueAtTime(0,now);
+ gain.gain.linearRampToValueAtTime(.034,now+.006);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(now+duration+.01);
 });
 try{pt=localStorage.getItem('yerik-lang')==='pt'}catch{}
 lang.onclick=()=>{pt=!pt;localize();try{localStorage.setItem('yerik-lang',pt?'pt':'en')}catch{}};
@@ -137,3 +182,24 @@ for (let i=0; i<46; i++) {
   sky.append(spark);
 }
 document.addEventListener('visibilitychange',()=>sky.classList.toggle('rest',document.hidden));
+
+const crown=$('header .logo svg');
+document.querySelectorAll('a.logo').forEach(logo=>logo.addEventListener('click',()=>{
+  if(!reduced.matches)crown.animate([
+    {transform:'rotate(-17deg)'},{transform:'translateY(-7px) rotate(12deg) scale(1.22)'},
+    {transform:'rotate(-26deg)'},{transform:'rotate(-17deg)'}
+  ],{duration:610,easing:'ease-out'});
+}));
+for(const id of ['about','services','contact']){
+  const split=document.createElement('div');
+  split.className='slash-line';
+  split.setAttribute('aria-hidden','true');
+  document.getElementById(id).before(split);
+}
+for(let i=0;i<5;i++){
+  const star=document.createElement('div');
+  star.className='orbit-star';
+  star.style.cssText='left:'+ [5,89,12,94,55][i]+'%;top:'+ [24,11,74,64,87][i]+'%;animation-delay:-'+i*3.7+'s';
+  star.innerHTML='<div>'+Array.from({length:7},(_,j)=>'<b style="transform:translateZ('+j+'px)"></b>').join('')+'</div>';
+  sky.append(star);
+}
