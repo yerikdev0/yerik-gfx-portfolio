@@ -7,11 +7,13 @@ window.PORTFOLIO = {
     { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "punch.webp", title: "Punching Simulator" },
     { category: "Thumbnails", label: "Thumbnail", ratio: "16/9", image: "naruto-thumbnail.webp", title: "Naruto Thumbnail" },
     { category: "Logos", label: "Logo", ratio: "1/1", image: "roblox-studio-logo.webp", title: "Roblox Studio" },
+    { category: "Logos", label: "Logo", ratio: "16/9", image: "litoral-rp.webp", title: "Litoral RP" },
     { category: "Game Icons", label: "Game Icon", ratio: "1/1", image: "", title: "Game Icon" },
     { category: "Banners", label: "Banner", ratio: "3/1", image: "", title: "Banner" },
     { category: "GFX", label: "GFX", ratio: "4/3", image: "", title: "Character GFX" }
   ]
 };
+
 
 
 
